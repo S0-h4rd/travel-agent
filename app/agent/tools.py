@@ -9,6 +9,7 @@ def get_llm(model: str = "deepseek-chat", temperature: float = 0.7) -> ChatDeepS
         model=model,
         api_key=settings.deepseek_api_key,
         temperature=temperature,
+        base_url="https://api.deepseek.com/v1",
     )
 
 
