@@ -1,4 +1,5 @@
 import json
+import re
 from typing import Annotated, Any
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 from langgraph.graph import StateGraph, END
@@ -19,11 +20,32 @@ class TravelState(BaseModel):
 
 def parse_json_from_llm(text: str) -> dict[str, Any]:
     text = text.strip()
+    # 移除 markdown 代码围栏
     if text.startswith("```json"):
         text = text[len("```json"):]
+    elif text.startswith("```"):
+        text = text[len("```"):]
     if text.endswith("```"):
         text = text[:-3]
-    return json.loads(text.strip())
+    text = text.strip()
+
+    # 尝试提取第一个 { 到最后一个 } 之间的内容
+    try:
+        start = text.index("{")
+        end = text.rindex("}") + 1
+        return json.loads(text[start:end])
+    except ValueError:
+        pass
+
+    # 尝试提取第一个 [ 到最后一个 ] 之间的内容
+    try:
+        start = text.index("[")
+        end = text.rindex("]") + 1
+        return json.loads(text[start:end])
+    except ValueError:
+        pass
+
+    raise json.JSONDecodeError("No JSON object found in LLM response", text, 0)
 
 
 REQUIRED_FIELDS = ["destination", "duration_days"]

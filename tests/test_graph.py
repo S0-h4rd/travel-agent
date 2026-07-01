@@ -8,6 +8,7 @@ from app.agent.graph import (
     build_search_node,
     build_generate_node,
     build_travel_graph,
+    parse_json_from_llm,
 )
 
 
@@ -88,3 +89,23 @@ async def test_full_graph_returns_clarification():
         mock_llm.return_value = llm_instance
         result = await graph.ainvoke(state)
     assert result["clarification"] is not None
+
+
+def test_parse_json_from_llm_with_markdown_fence():
+    text = '```json\n{"destination": "杭州", "duration_days": 3}\n```'
+    result = parse_json_from_llm(text)
+    assert result["destination"] == "杭州"
+    assert result["duration_days"] == 3
+
+
+def test_parse_json_from_llm_plain_json():
+    text = '{"destination": "杭州", "duration_days": 3}'
+    result = parse_json_from_llm(text)
+    assert result["destination"] == "杭州"
+    assert result["duration_days"] == 3
+
+
+def test_parse_json_from_llm_with_extra_text():
+    text = '好的，这是提取结果：\n```json\n{"destination": "杭州"}\n```\n希望对你有帮助！'
+    result = parse_json_from_llm(text)
+    assert result["destination"] == "杭州"
