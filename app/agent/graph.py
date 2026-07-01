@@ -1,5 +1,5 @@
+import asyncio
 import json
-import re
 from typing import Annotated, Any
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 from langgraph.graph import StateGraph, END
@@ -115,7 +115,7 @@ def build_search_node():
         results = []
         for q in queries:
             try:
-                results.append(str(search_tool.invoke(q)))
+                results.append(str(await asyncio.to_thread(search_tool.invoke, q)))
             except Exception as e:
                 results.append(f"搜索失败: {e}")
         return {"search_results": "\n---\n".join(results)}

@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     )
 
     deepseek_api_key: str
-    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/travel_agent"
+    database_url: str = "sqlite+aiosqlite:///./travel_agent.db"
     tavily_api_key: str | None = None
     log_level: str = "info"
     cors_origins: str = "http://localhost:5173"
