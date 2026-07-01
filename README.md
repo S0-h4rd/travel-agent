@@ -59,7 +59,7 @@ pytest tests/ -v
 export DEEPSEEK_API_KEY=your_key
 
 # 启动服务
-docker-compose up -d
+docker compose up -d
 ```
 
 ## 环境变量说明
