@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import axios from 'axios'
-import { sendChat, fetchItineraries } from '../api/chat'
+import { sendChat } from '../api/chat'
 import type { Itinerary, ChatResponse } from '../api/chat'
 
 export interface ChatMessage {
@@ -45,7 +45,8 @@ export const useChatStore = defineStore('chat', () => {
     } catch (err) {
       let message = '请求失败，请稍后重试'
       if (axios.isAxiosError(err)) {
-        message = err.response?.data?.detail || err.message || message
+        const detail = err.response?.data?.detail
+        message = typeof detail === 'string' ? detail : (err.message || message)
       } else if (err instanceof Error) {
         message = err.message
       }
