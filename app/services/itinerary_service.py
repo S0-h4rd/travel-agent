@@ -16,8 +16,8 @@ async def get_or_create_conversation(db: AsyncSession, conversation_id: str | No
     return conv
 
 
-async def add_message(db: AsyncSession, conversation_id: str, role: str, content: str, **kwargs):
-    msg = Message(conversation_id=conversation_id, role=role, content=content, **kwargs)
+async def add_message(db: AsyncSession, conversation_id: str, role: str, content: str):
+    msg = Message(conversation_id=conversation_id, role=role, content=content)
     db.add(msg)
     await db.flush()
 

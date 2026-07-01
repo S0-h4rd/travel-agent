@@ -42,7 +42,8 @@ async def chat(req: ChatRequest, db: AsyncSession = Depends(get_db)):
 
     itinerary_data = final_state["itinerary"]
     itinerary = await save_itinerary(db, conversation.id, itinerary_data)
-    await add_message(db, conversation.id, "assistant", json.dumps(itinerary_data, ensure_ascii=False))
+    summary = f"已为您生成「{itinerary_data.get('title', '行程')}」"
+    await add_message(db, conversation.id, "assistant", summary)
     await db.commit()
 
     return ChatResponse(
