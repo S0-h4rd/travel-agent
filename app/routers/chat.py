@@ -55,6 +55,6 @@ async def chat(req: ChatRequest, db: AsyncSession = Depends(get_db)):
             conversation_id=conversation.id,
             itinerary=ItineraryOut.model_validate(itinerary),
         )
-    except Exception as exc:
+    except Exception:
         logger.exception("Chat processing failed")
         raise HTTPException(status_code=500, detail="处理请求时出错，请稍后重试")
