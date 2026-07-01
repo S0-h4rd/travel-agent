@@ -1,8 +1,8 @@
 """init conversations messages itineraries
 
-Revision ID: 01e2c2cf20d4
+Revision ID: b5e0da4a3daa
 Revises: 
-Create Date: 2026-07-01 21:40:37.514269
+Create Date: 2026-07-01 21:46:52.359881
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '01e2c2cf20d4'
+revision: str = 'b5e0da4a3daa'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
