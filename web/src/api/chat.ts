@@ -7,6 +7,30 @@ const api = axios.create({
   },
 })
 
+export interface Activity {
+  time: string
+  name: string
+  type: string
+  description?: string
+  cost?: number
+}
+
+export interface Meal {
+  type: string
+  recommendation?: string
+  cuisine?: string
+  cost?: number
+}
+
+export interface DayPlan {
+  day: number
+  theme?: string
+  activities: Activity[]
+  meals?: Meal[]
+  transport?: string
+  accommodation?: string
+}
+
 export interface ChatRequest {
   conversation_id?: string
   message: string
@@ -17,7 +41,7 @@ export interface Itinerary {
   title: string
   destination: string
   duration_days?: number
-  days: any[]
+  days: DayPlan[]
   total_budget?: number
   tips?: string
 }

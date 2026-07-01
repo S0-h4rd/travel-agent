@@ -5,7 +5,7 @@
       type="textarea"
       :rows="2"
       placeholder="请输入您的旅行需求，例如：我想去杭州玩3天，预算3000..."
-      @keydown.enter.prevent="submit"
+      @keydown.enter.prevent="handleKeydown"
     />
     <el-button type="primary" :loading="loading" @click="submit">发送</el-button>
   </div>
@@ -18,6 +18,12 @@ const props = defineProps<{ loading: boolean }>()
 const emit = defineEmits<{ (e: 'send', text: string): void }>()
 
 const text = ref('')
+
+function handleKeydown(event: KeyboardEvent) {
+  if (!event.shiftKey) {
+    submit()
+  }
+}
 
 function submit() {
   const trimmed = text.value.trim()

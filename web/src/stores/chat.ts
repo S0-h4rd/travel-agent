@@ -41,6 +41,12 @@ export const useChatStore = defineStore('chat', () => {
           type: 'itinerary',
         })
       }
+    } catch (err: any) {
+      messages.value.push({
+        role: 'assistant',
+        content: err?.response?.data?.detail || '请求失败，请稍后重试',
+        type: 'text',
+      })
     } finally {
       loading.value = false
     }

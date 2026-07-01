@@ -22,7 +22,8 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ day: any }>()
+import type { DayPlan } from '../api/chat'
+defineProps<{ day: DayPlan }>()
 </script>
 
 <style scoped>
